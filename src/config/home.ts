@@ -1,101 +1,214 @@
-import ramon from "@/assets/images/people/ramon-villanueva.jpg";
-
-/** Fictional companies. Each has a logo in `src/assets/logos`, named in lowercase. */
-export const companies = ["Meridian", "Kestrel", "Ostra", "Halcyon", "Nimbus", "Bramble"] as const;
-
-export type CompanyName = (typeof companies)[number];
-
 export const hero = {
-  title: "Payroll that runs on time, everywhere",
-  lead: "Pay employees and contractors in 140 countries, file every tax automatically, and run time off and benefits from the same place.",
+  title: "Better inputs. Stronger outcomes.",
+  lead: "Industrial materials and process inputs, alongside skilled support for enriched compost manufacturing. Shambala Enterprises brings over 25 years of experience to the work behind production.",
 };
 
-/** The tabbed section. Each tab shows its own product panel, in the same order as the panels in Product.astro. */
+export const stats = [
+  { value: "25+", label: "Years of experience" },
+  { value: "2000s", label: "Our beginnings, in the early 2000s" },
+  { value: "2", label: "Business areas: Products & Services" },
+];
+
 export const product = {
-  title: "Everything payroll, in one place",
-  subtitle: "Four clicks from hours to payday.",
+  title: "The right inputs for the work ahead.",
+  subtitle: "A range built around industrial requirements.",
   tabs: [
     {
-      icon: "banknote",
-      title: "Run payroll",
-      body: "Hours, overtime and bonuses pulled in for you. Review the totals, then submit in one click.",
+      icon: "receipt",
+      title: "Mineral inputs",
+      body: "Rock phosphate and bentonite powder for compost and granular organic fertiliser production.",
+      panel: {
+        label: "01 / MINERAL INPUTS",
+        title: "A foundation for production.",
+        body: "Pulverised mineral inputs supplied for organic fertiliser manufacturing. Discuss the grade and specification required for your production process.",
+        points: ["Rock phosphate", "Bentonite powder"],
+      },
+    },
+    {
+      icon: "plus",
+      title: "Micronutrient compounds",
+      body: "A range of micronutrient compounds and enrichment inputs for factory requirements.",
+      panel: {
+        label: "02 / MICRONUTRIENT COMPOUNDS",
+        title: "Enrichment starts with the inputs.",
+        body: "Our range covers the compounds below. Share the required grade and specification when making an enquiry.",
+        points: [
+          "Zinc sulphate",
+          "Ferrous sulphate",
+          "Magnesium sulphate",
+          "Copper sulphate",
+          "Manganese sulphate",
+          "Boron inputs, including borax powder",
+          "Ammonium molybdate",
+        ],
+      },
+    },
+    {
+      icon: "circle-check",
+      title: "Microbial cultures",
+      body: "Cultures for aerobic composting and ETP/CPU treatment applications.",
+      panel: {
+        label: "03 / MICROBIAL CULTURES",
+        title: "Inputs for biological processes.",
+        body: "Microbial cultures are available for composting and treatment applications. The intended application is identified separately for each requirement.",
+        points: [
+          "Microbial culture for aerobic composting",
+          "Special microbial culture for sugar ETP aeration tanks",
+          "Aerobic and anaerobic cultures for ETP plants",
+          "Aerobic and anaerobic cultures for CPU plants",
+        ],
+      },
     },
     {
       icon: "landmark",
-      title: "Taxes and filings",
-      body: "Payday calculates, pays and files payroll taxes in every country you hire in, on time.",
+      title: "Process & factory supplies",
+      body: "ETP process inputs and dry firewood, alongside our compost production range.",
+      panel: {
+        label: "04 / PROCESS & FACTORY SUPPLIES",
+        title: "Support for factory requirements.",
+        body: "Additional products cover sugar and distillery treatment processes and factory fuel requirements. Discuss the application and material specification when making an enquiry.",
+        points: [
+          "Biological micronutrient source for sugar and distillery ETP processes",
+          "Bio-Tech ETP chemical",
+          "Dry firewood",
+        ],
+      },
+    },
+  ],
+};
+
+export const bento = {
+  title: "The people behind better production.",
+  subtitle: "Services that put experience to work.",
+  cards: [
+    {
+      id: "manpower",
+      icon: "users",
+      title: "Skilled manpower",
+      body: "Skilled labour for the day-to-day work of enriched compost manufacturing, supporting the activities that keep production moving.",
+      points: [
+        "On-ground production teams",
+        "Support for compost manufacturing",
+        "Work aligned with production requirements",
+      ],
     },
     {
-      icon: "calendar-check",
-      title: "Time off",
-      body: "Requests, approvals and balances that flow straight into the next pay run.",
+      id: "supervision",
+      icon: "eye",
+      title: "Production supervision",
+      body: "Qualified supervision with attention to the production process, moisture management, and the quality of the finished compost.",
+      points: [
+        "Qualified on-site supervision",
+        "Attention to process and moisture",
+        "A focus on product quality",
+      ],
     },
     {
-      icon: "heart",
-      title: "Benefits",
-      body: "Health, pension and wellbeing plans, with deductions handled on every payslip.",
+      id: "consultation",
+      icon: "chart-column",
+      title: "Technical consultation",
+      body: "Practical consultation for enriched compost production, bringing material inputs and process requirements into one informed discussion.",
+      points: [
+        "Guidance on compost enrichment",
+        "Discussion of material requirements",
+        "Practical production-focused advice",
+      ],
     },
   ],
 };
 
 export const global = {
-  title: "Pay your team in 140 countries",
-  body: "Local currencies, local payslips and local compliance, all from one pay run.",
+  title: "More potential in every production cycle.",
+  body: "Enriched compost production gives pressmud from sugar processing a further purpose. Our contribution connects the material inputs, people, and supervision involved in that process.",
+  steps: [
+    {
+      number: "01",
+      title: "Understand",
+      body: "Discuss the factory's material and production requirements.",
+    },
+    {
+      number: "02",
+      title: "Enrich",
+      body: "Support the addition of raw materials and micronutrient inputs to pressmud.",
+    },
+    {
+      number: "03",
+      title: "Manage",
+      body: "Provide skilled manpower and supervision, with attention to moisture and process.",
+    },
+    {
+      number: "04",
+      title: "Improve",
+      body: "Keep the focus on product quality and the production priorities agreed with the factory.",
+    },
+  ],
 };
 
-export const stats = [
-  { value: "$4.2B", label: "Paid out every year" },
-  { value: "140", label: "Countries" },
-  { value: "99.9%", label: "Pay runs on time" },
-];
-
-export const quote = {
-  text: "We pay 180 people across nine countries. Payroll used to take our finance team three days a month. With Payday it takes one morning, and nobody has been paid late since.",
-  name: "Ramon Villanueva",
-  role: "VP Finance, Meridian",
-  photo: ramon,
-};
-
-export const bento = {
-  title: "Built for finance, loved by the team",
-  subtitle: "Everyone gets what they need, nobody waits for an email.",
-  cards: [
+export const stories = {
+  title: "Experience is our foundation.",
+  subtitle: "Improvement is our direction.",
+  items: [
     {
-      id: "payslips",
-      title: "Payslips",
-      body: "Every employee gets a clear payslip in their own language and currency.",
+      title: "Quality",
+      metric: "Every input matters.",
+      text: "From material requirements to production supervision, quality remains central to our work.",
+      tone: "dusk",
     },
     {
-      id: "contractors",
-      title: "Contractor payments",
-      body: "Pay contractors in their local currency and collect tax forms automatically.",
+      title: "People",
+      metric: "Capability on the ground.",
+      text: "Skilled labour and qualified supervision bring practical experience to the manufacturing process.",
+      tone: "ember",
     },
     {
-      id: "onboarding",
-      title: "Onboarding",
-      body: "Contracts, bank details and tax forms collected before day one.",
-    },
-    {
-      id: "expenses",
-      title: "Expenses",
-      body: "Snap a receipt, get it approved, and see it paid back on the next payday.",
-    },
-    {
-      id: "reports",
-      title: "Reports",
-      body: "Payroll cost by team, country and month, ready to export.",
-    },
-    {
-      id: "integrations",
-      title: "Integrations",
-      body: "Sync journals to QuickBooks and Xero, and people to Slack and Okta.",
+      title: "Progress",
+      metric: "A focus on better.",
+      text: "We bring a long-term view to enriched compost production, with attention to the next improvement.",
+      tone: "dusk",
     },
   ],
 } as const;
 
+export const faq = {
+  title: "A few useful answers.",
+  items: [
+    {
+      question: "What does Shambala Enterprises do?",
+      answer:
+        "Our Products range covers mineral inputs, micronutrient compounds, microbial cultures, ETP/CPU process inputs, and factory supplies. Our Services provide skilled manpower, production supervision, and technical consultation for enriched compost manufacturing.",
+    },
+    {
+      question: "What is enriched compost?",
+      answer:
+        "In this production context, pressmud from sugar processing is enriched with material and micronutrient inputs. Moisture management and supervision form part of the manufacturing process.",
+    },
+    {
+      question: "What services are available?",
+      answer:
+        "Our services cover skilled labour for compost manufacturing, qualified production supervision, and consultation on the enriched compost production process.",
+    },
+    {
+      question: "Where is the company based?",
+      answer:
+        "Shambala Enterprises is based at Kanegaon, Taluka Walwa, District Sangli, Maharashtra 415411. Call the business numbers listed on the Contact page to discuss your requirements.",
+    },
+    {
+      question: "How much experience does the company have?",
+      answer:
+        "The company began in the early 2000s and has more than 25 years of experience. It is owned by Balaso S. Patil.",
+    },
+  ],
+};
+
+export const closing = {
+  title: "Bring your next production requirement to the right conversation.",
+};
+
+// Retained interfaces for unused template components. They are not rendered by the business pages.
+export type CompanyName = string;
+export const companies: CompanyName[] = [];
 export interface Plan {
   name: string;
-  /** Per person per month. `null` shows "Custom". */
   monthly: number | null;
   yearly: number | null;
   body: string;
@@ -103,113 +216,14 @@ export interface Plan {
   cta: { label: string; href: string };
   featured?: boolean;
 }
-
-export const pricing = {
-  title: "Simple pricing",
-  subtitle: "Per person, per month. No setup fees.",
-  plans: [
-    {
-      name: "Starter",
-      monthly: 10,
-      yearly: 8,
-      body: "For small teams in one country.",
-      features: [
-        "Unlimited pay runs",
-        "Automatic tax filings",
-        "Payslips and pay stubs",
-        "Contractor payments",
-      ],
-      cta: { label: "Get started", href: "#" },
-    },
-    {
-      name: "Growth",
-      monthly: 18,
-      yearly: 14,
-      body: "For teams hiring across borders.",
-      features: [
-        "Everything in Starter",
-        "Payroll in 140 countries",
-        "Time off and approvals",
-        "Benefits administration",
-        "Accounting sync",
-      ],
-      cta: { label: "Get started", href: "#" },
-      featured: true,
-    },
-    {
-      name: "Enterprise",
-      monthly: null,
-      yearly: null,
-      body: "For larger companies with custom needs.",
-      features: [
-        "Everything in Growth",
-        "SSO and SCIM",
-        "Custom approval chains",
-        "Audit log",
-        "A dedicated payroll specialist",
-      ],
-      cta: { label: "Contact sales", href: "/contact/" },
-    },
-  ] satisfies Plan[],
-};
-
-export const stories = {
-  title: "Customer stories",
-  subtitle: "Teams that stopped dreading payday.",
-  items: [
-    {
-      company: "Kestrel",
-      metric: "3 days",
-      text: "saved on every month-end close",
-      tone: "dusk",
-    },
-    { company: "Halcyon", metric: "12", text: "countries paid from one pay run", tone: "sea" },
-    {
-      company: "Nimbus",
-      metric: "0",
-      text: "late payments since switching to Payday",
-      tone: "ember",
-    },
-  ],
-} as const;
-
-export const faq = {
-  title: "Questions",
-  items: [
-    {
-      question: "How long does it take to switch to Payday?",
-      answer:
-        "Most teams run their first payroll within a week. We import your employees, past pay runs and year-to-date totals, and check them with you before the first run.",
-    },
-    {
-      question: "Do you file payroll taxes for us?",
-      answer:
-        "Yes. Payday calculates, pays and files payroll taxes in every country you hire in, and keeps a copy of every filing in your account.",
-    },
-    {
-      question: "Can we pay contractors and employees together?",
-      answer:
-        "Yes. Contractors and employees can be paid in the same run, each in their own currency, with the right forms collected for both.",
-    },
-    {
-      question: "Which accounting tools do you integrate with?",
-      answer:
-        "QuickBooks, Xero and NetSuite. Each pay run posts a journal entry with the costs split by team and country.",
-    },
-    {
-      question: "What happens if a payment is late?",
-      answer:
-        "Payments are sent two working days before payday. If one is ever late because of us, we cover the fees and any penalties.",
-    },
-  ],
-};
-
+export const pricing = { title: "", subtitle: "", plans: [] as Plan[] };
 export const security = {
-  title: "Safe and secure",
-  body: "Payday is audited for SOC 2 Type II, encrypts bank and tax details at rest, and requires two-factor sign-in for anyone who can approve a pay run.",
-  points: ["SSO and SCIM", "EU or US data residency", "Audit log", "Two-factor approvals"],
-};
-
-export const closing = {
-  title: "Your next payday, already handled",
+  title: "Quality in focus",
+  body: "Production support with attention to the agreed process and product quality.",
+  points: [
+    "Skilled manpower",
+    "Qualified supervision",
+    "Process attention",
+    "Practical consultation",
+  ],
 };

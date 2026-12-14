@@ -1,5 +1,4 @@
 ---
-import logo from "@/assets/brand/logo.svg?raw";
 import { siteConfig } from "@/config/site";
 
 interface Props {
@@ -7,11 +6,14 @@ interface Props {
 }
 
 const { class: className } = Astro.props;
+const [name, ...descriptor] = siteConfig.name.split(" ");
 ---
 
 <span
-  class:list={["wordmark inline-flex h-7 [&>svg]:h-full [&>svg]:w-auto", className]}
+  class:list={["wordmark inline-flex h-7 flex-col justify-center leading-none", className]}
   role="img"
   aria-label={siteConfig.name}
-  set:html={logo}
-/>
+>
+  <span class="text-[1.125rem] font-medium tracking-[-0.035em]">{name}</span>
+  <span class="mt-1 text-[0.5625rem] tracking-[0.17em] uppercase">{descriptor.join(" ")}</span>
+</span>

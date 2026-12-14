@@ -1,45 +1,53 @@
-export const siteConfig = {
-  name: "Payday",
-  title: "Payday - A free Astro theme for SaaS and product sites",
-  description:
-    "Payday runs payroll for teams in 140 countries: on-time pay, automatic tax filings, time off and benefits in one place.",
-  siteUrl: "https://payday.xocoweb.workers.dev",
-  language: "en",
-  locale: "en_US",
-  socialImage: "/og-image.png",
-  /** The main call to action, used in the header, the hero, pricing and the closing panel. */
-  cta: { label: "Get started", href: "#" },
-  signIn: { label: "Log in", href: "#" },
-  /** The contact page form. It stays disabled until `enabled` is true and `action` is set. */
-  contact: {
-    enabled: false,
-    action: "",
-    method: "post",
-  },
-  socials: [
-    { label: "LinkedIn", href: "https://www.linkedin.com" },
-    { label: "X", href: "https://x.com" },
-    { label: "GitHub", href: "https://github.com" },
-  ],
-};
-
 export interface NavLink {
   label: string;
   href: string;
 }
 
+export const siteConfig = {
+  name: "Shambala Enterprises",
+  title: "Shambala Enterprises | Industrial Products & Services",
+  description:
+    "Industrial materials, micronutrients, microbial cultures, ETP/CPU inputs, and enriched compost production services. Shambala Enterprises, Kanegaon, Sangli, Maharashtra.",
+  // Set the confirmed production origin and enable indexing before launch.
+  siteUrl: "http://localhost:4321",
+  indexable: false,
+  language: "en-IN",
+  locale: "en_IN",
+  socialImage: "",
+  cta: { label: "Discuss your requirements", href: "/contact/" },
+  // The secondary header link remains optional for future business content.
+  signIn: undefined as NavLink | undefined,
+  contact: {
+    enabled: false,
+    action: "",
+    method: "post",
+    phones: [
+      { label: "Business enquiries", number: "+919860182574", display: "+91 98601 82574" },
+      { label: "Alternate business contact", number: "+919284458769", display: "+91 92844 58769" },
+    ],
+    address: {
+      locality: "Kanegaon",
+      taluka: "Walwa",
+      district: "Sangli",
+      region: "Maharashtra",
+      postalCode: "415411",
+      country: "India",
+      countryCode: "IN",
+    },
+  },
+  socials: [] as NavLink[],
+};
+
 export const navigation: NavLink[] = [
-  { label: "Product", href: "/#product" },
-  { label: "Pricing", href: "/#pricing" },
+  { label: "Products", href: "/#products" },
+  { label: "Services", href: "/#services" },
   { label: "About", href: "/about/" },
   { label: "Contact", href: "/contact/" },
 ];
 
 export const footerNavigation: NavLink[] = [
-  { label: "Product", href: "/#product" },
-  { label: "Global payroll", href: "/#global" },
-  { label: "Pricing", href: "/#pricing" },
+  ...navigation.slice(0, 2),
+  { label: "Our approach", href: "/#approach" },
   { label: "FAQ", href: "/#faq" },
-  { label: "About", href: "/about/" },
-  { label: "Contact", href: "/contact/" },
+  ...navigation.slice(2),
 ];

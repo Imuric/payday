@@ -1,84 +1,59 @@
-# Payday - Astro Theme for SaaS and Product Sites
+# Shambala Enterprises
 
-[![Payday theme preview](./preview.webp)](https://payday.xocoweb.workers.dev/)
+Business portfolio for Shambala Enterprises, owned by Balaso S. Patil and based in southern Maharashtra. The company began in the early 2000s and has more than 25 years of experience.
 
-[![Astro 7](https://img.shields.io/badge/Astro-7-FF5D01?style=for-the-badge&logo=astro&logoColor=white)](https://astro.build/)
-[![Tailwind CSS 4](https://img.shields.io/badge/Tailwind_CSS-4-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
-[![TypeScript](https://img.shields.io/badge/TypeScript-Configured-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
-[![License: MIT](https://img.shields.io/badge/License-MIT-84cc16?style=for-the-badge)](./LICENSE)
+The site presents two business areas:
 
-**Live preview:** https://payday.xocoweb.workers.dev/
+- **Products:** mineral inputs, micronutrient compounds, microbial cultures, ETP/CPU process inputs, and factory supplies.
+- **Services:** skilled manpower, qualified production supervision, and technical consultation.
 
-Payday is a free Astro theme for SaaS and product sites. Its demo is a global payroll product, told on one long landing page with grainy gradients and quiet product UI built in HTML and CSS.
+This is a local draft. Product names, the Kanegaon/Sangli business address, and both telephone numbers have been verified from company documents supplied by the owner. The full industrial range is included, with the owner's confirmation. Product specifications, availability, the production domain, domain-based email, and approved brand assets still need final confirmation. No customer names, testimonials, certification claims, or financial document details are published. The source PDFs remain outside the repository.
 
-## Features
+See [WEBSITE_PLAN.md](./WEBSITE_PLAN.md) for the positioning, component map, milestones, checklist, and remaining launch content.
 
-- A long landing page, an about page, and a contact page
-- A full-bleed grainy gradient hero under a transparent header, with a payroll app built in HTML and CSS
-- A logo marquee that pauses on hover
-- Keyboard-accessible tabs, each with its own product panel
-- A global payroll table over a pastel gradient
-- Stats and a customer quote
-- A bordered feature grid with six small product mockups
-- Pricing with a monthly and yearly toggle in CSS alone
-- Customer story cards on grainy gradients
-- An FAQ built on native disclosure elements
-- A security section with SOC 2, GDPR, and ISO 27001 seals
-- A closing band on a grainy gradient and a compact footer
-- A header that hides on scroll down and returns on scroll up, and a full-screen mobile menu
-- Scroll-reveal motion in CSS, switched off for reduced-motion users
-- Copy and data for every section in `src/config`
-- Canonical URLs, Open Graph and Twitter/X cards, a sitemap, `robots.txt`, and JSON-LD
-- Self-hosted Manrope and Geist Mono, a local Lucide icon set, and design tokens in one stylesheet
-- Static output with no framework islands
+## Design and pages
 
-## Tech Stack
+The website reuses the existing Payday template components: the purple and peach grainy hero, statistics strip, accessible tabs, bordered service cards, pastel production panel, gradient approach cards, FAQ, About page, and closing banner. It uses self-hosted Manrope and Geist Mono and preserves the existing reveal animations and reduced-motion treatment.
 
-- Astro 7
-- Tailwind CSS 4 via the Vite plugin
-- TypeScript
-- `@astrojs/sitemap`, Sharp
-- Self-hosted Manrope and Geist Mono, Lucide and Bootstrap Icons, each with its license notice
+No new green branding, plant illustrations, leaf motifs, stock farm imagery, or invented logo graphics have been added. The company name appears as text in the existing wordmark position.
 
-## Requirements
+- Home: company introduction, Products, Services, production support, approach, and FAQ.
+- About: company story, confirmed facts, principles, and owner information.
+- Contact: verified telephone links, postal address, company details, and enquiry preparation. The existing form is rendered only when a real endpoint is configured and enabled.
+- 404: branded fallback with a link home.
 
-- Node.js `22.23.4` or newer (matching Astro's minimum; a supported LTS release is recommended)
-- npm `12.2.3` or newer; `packageManager` records the version used for the lockfile
+## Development
 
-## Getting Started
+Requires Node.js 22.23.4 or newer and npm 12.2.3 or newer. The package manager version is recorded in package.json, and .npmrc enables strict peer dependency checks.
 
 ```bash
 npm ci
 npm run dev
 ```
 
-If your installed npm is older, run `npx --yes npm@12.2.3 ci` to install with the recorded version.
-The project enables strict peer dependency checks in `.npmrc` so incompatible dependency combinations fail during installation.
-
-Build for production:
-
-```bash
-npm run build
-```
-
-Preview the production build locally:
-
-```bash
-npm run preview
-```
-
-Before shipping a change, run type checking, the production build, and the formatter check together:
+The development URL is http://localhost:4321/. With an older installed npm, use `npx --yes npm@12.2.3 ci` for the recorded version.
 
 ```bash
 npm run release:check
-```
-
-Audit both the complete dependency tree and production dependencies:
-
-```bash
 npm audit
 npm audit --omit=dev
 ```
+
+The release check runs Astro/TypeScript diagnostics, the static production build, and Prettier. Production output is generated in dist. There is no separate automated test suite configured.
+
+## Content and launch configuration
+
+Edit [src/config/site.ts](./src/config/site.ts) for the company identity, navigation, contact endpoint, social links, and production origin. Home, About, and Contact copy live in the adjacent configuration files. See [CUSTOMIZATION.md](./CUSTOMIZATION.md).
+
+Before launch:
+
+1. Confirm product specifications and availability, the production domain, and the domain-based business email. Phone numbers and the postal address are already populated from company letterheads.
+2. Replace the local siteUrl and set indexable to true. Draft pages currently use noindex and robots.txt disallows crawling; a sitemap is generated only when indexing is enabled.
+3. Add approved brand assets if available. Social image metadata is omitted while socialImage is empty.
+4. Configure a real form action and enable contact submission only after its server-side validation and delivery have been tested. There is no default form provider or backend.
+5. Review the company copy and run the release checks again.
+
+Do not put private operational background into public copy. Add customer or project names only with permission and use verified numbers for any future performance claims.
 
 ## Dependency versions
 
@@ -103,23 +78,9 @@ Vite is managed by Astro and satisfies the Tailwind plugin's peer requirement wi
 
 The `css-what` override selects 8.1.0 or newer within version 8 to fix selector injection and parser/stringifier stack exhaustion advisories in Astro's SVGO dependency tree. Version 8 uses ESM, supported by the project's Node.js minimum. Revisit this override when SVGO's declared dependency includes the patched version. The YAML override keeps Astro's build and editor tooling on the compatible 2.9.1 release line.
 
-## Customization
+## Theme provenance and license
 
-See [CUSTOMIZATION.md](./CUSTOMIZATION.md) for site settings, navigation, the home page sections, pricing, the logo, the gradients, the design tokens, fonts, and icons.
-
-Set `siteConfig.siteUrl` in [src/config/site.ts](./src/config/site.ts) before building — canonical URLs, social images, the sitemap, `robots.txt`, and the structured data are all derived from it. The build is static, so any host that serves a directory works: `wrangler.jsonc` is included for Cloudflare Workers, and Netlify, Vercel, GitHub Pages, and object storage behind a CDN need no configuration beyond `npm run build`.
-
-## Content
-
-The home page copy lives in [src/config/home.ts](./src/config/home.ts), the about page in [src/config/about.ts](./src/config/about.ts), and the contact page in [src/config/contact.ts](./src/config/contact.ts). The product, companies, people, and quotes are fictional. Replace them with your own before launch.
-
-## Support
-
-Payday is free and provided as-is. Bug reports and questions are welcome as [GitHub issues](https://github.com/xocothemes/payday/issues); custom design and feature work is not included. See [CHANGELOG.md](./CHANGELOG.md) for release history.
-
-## License
-
-MIT — free for personal and commercial projects. See [LICENSE](./LICENSE), which also lists the licenses of the bundled fonts, icons, and photographs.
+Adapted from the MIT-licensed Payday Astro theme by Andrei Alba. The original copyright and third-party notices are retained in [LICENSE](./LICENSE). Unused SaaS components and their licensed source assets remain as template references; the business routes do not render them.
 
 ## Credits
 

@@ -6,7 +6,15 @@ const organization = {
   "@type": "Organization",
   name: siteConfig.name,
   url: siteConfig.siteUrl,
-  logo: absolute(siteConfig.socialImage),
+  telephone: siteConfig.contact.phones[0]?.number,
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: `A/P ${siteConfig.contact.address.locality}, Taluka ${siteConfig.contact.address.taluka}, District ${siteConfig.contact.address.district}`,
+    addressLocality: siteConfig.contact.address.locality,
+    addressRegion: siteConfig.contact.address.region,
+    postalCode: siteConfig.contact.address.postalCode,
+    addressCountry: siteConfig.contact.address.countryCode,
+  },
   sameAs: siteConfig.socials
     .filter((social) => social.href.startsWith("http"))
     .map((social) => social.href),

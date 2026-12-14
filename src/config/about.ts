@@ -1,82 +1,67 @@
-import teamPhoto from "@/assets/images/about.jpg";
-import amira from "@/assets/images/people/amira-haddad.jpg";
-import bao from "@/assets/images/people/bao-nguyen.jpg";
-import clara from "@/assets/images/people/clara-novak.jpg";
-import theo from "@/assets/images/people/theo-marchetti.jpg";
-
 export const about = {
-  title: "We make payday the calmest day of the month",
-  lead: "Payday started when our founders spent a Friday night paying a team in nine countries by hand. Today more than 9,000 companies pay their people with Payday.",
-  photo: teamPhoto,
-  photoAlt: "Colleagues working together around a desk in a bright office",
+  title: "Built on experience. Focused on better.",
+  lead: "Since the early 2000s, Shambala Enterprises has brought material supply and practical production support to the work of enriched compost manufacturing.",
   story: {
-    title: "Why we started",
-    subtitle: "Nobody should dread payday.",
+    title: "A lasting commitment to the work behind progress.",
+    subtitle: "More than 25 years in the making.",
     paragraphs: [
-      "Before Payday, Theo ran finance at a startup with people in nine countries, and Clara built payment systems at a bank. Every payday meant spreadsheets, bank portals, exchange rates and a different tax calendar for every country.",
-      "The tools they tried handled one country well and the rest badly. So they built one that treats every country the same way: local pay, local taxes and local payslips, all from a single pay run.",
-      "That is still the whole company. Everything we ship has to get people paid correctly and on time, or make it easier for a finance team to prove it.",
+      "Every production cycle brings its own requirements. The right material inputs, capable people, and attention to the process all have a part to play. Shambala Enterprises has built its work around these essentials for more than 25 years.",
+      "Established in the early 2000s and based in southern Maharashtra, the company is owned by Balaso S. Patil. Our focus is enriched compost production: supplying the raw materials and micronutrient inputs used by sugar factories, and supporting manufacturing through skilled manpower, qualified supervision, and consultation.",
+      "Our product range also extends to mineral inputs, micronutrient compounds, microbial cultures, ETP and CPU process inputs, and factory fuel. The Products and Services divisions give each requirement a clear place within the business.",
+      "Our work connects an industrial by-product with a further purpose. Pressmud from sugar processing becomes the starting point for compost enrichment, supported by the addition of inputs, moisture management, and careful supervision.",
+      "Experience gives us a foundation. Improvement gives us a direction. We approach each production requirement with attention to the materials, the people doing the work, and the quality of the product being made.",
     ],
   },
   facts: [
-    { value: "2022", label: "Founded in Lisbon" },
-    { value: "9,000+", label: "Companies paid monthly" },
-    { value: "140", label: "Countries supported" },
-    { value: "210", label: "People in 24 countries" },
+    { value: "25+", label: "Years of experience" },
+    { value: "2000s", label: "Established in the early 2000s" },
+    { value: "2", label: "Business areas: Products & Services" },
+    { value: "MH", label: "Based in southern Maharashtra" },
   ],
   principles: {
-    title: "What we believe",
-    subtitle: "Three rules we don't bend.",
+    title: "The principles behind our work.",
+    subtitle: "Quality. People. Improvement.",
     items: [
       {
-        icon: "shield-check",
-        title: "Payday is sacred",
-        body: "People plan their lives around getting paid. A late or wrong payment is never a small bug.",
-      },
-      {
         icon: "eye",
-        title: "Show every number",
-        body: "Every amount on a payslip can be traced back to the rule, rate or hour that produced it.",
+        title: "Attention to quality",
+        body: "The materials and the manufacturing process deserve the same attention. We keep product quality central to supervision and production support.",
       },
       {
         icon: "users",
-        title: "Local by default",
-        body: "Each country gets its own experts, its own payslips and its own filings, not a translation.",
+        title: "People with capability",
+        body: "Skilled labour and qualified supervision give practical production requirements the people and attention they need.",
+      },
+      {
+        icon: "chart-column",
+        title: "A view to improvement",
+        body: "We bring experience to each requirement while keeping the focus on how the work can be done better.",
       },
     ],
   },
   milestones: {
-    title: "How we got here",
+    title: "An enduring business. A clear direction.",
     items: [
       {
-        year: "2022",
-        title: "First pay run",
-        body: "Twelve people in Portugal, paid from a kitchen table.",
+        year: "EARLY 2000s",
+        title: "Our beginnings",
+        body: "Shambala Enterprises began its journey in the early 2000s.",
       },
       {
-        year: "2023",
-        title: "Seed round",
-        body: "$14M to build pay runs and tax filings for Europe.",
-      },
-      {
-        year: "2024",
-        title: "40 countries",
-        body: "Contractor payments and our first teams in Asia.",
-      },
-      {
-        year: "2026",
-        title: "Series B",
-        body: "$60M to reach 140 countries and open an office in New York.",
+        year: "TODAY",
+        title: "25+ years of experience",
+        body: "Products and Services for enriched compost production, under the ownership of Balaso S. Patil.",
       },
     ],
   },
   team: {
-    title: "The people behind Payday",
+    title: "Ownership with a long-term view.",
     people: [
-      { name: "Theo Marchetti", role: "Co-founder and CEO", photo: theo },
-      { name: "Clara Novak", role: "Co-founder and CTO", photo: clara },
-      { name: "Amira Haddad", role: "Head of Design", photo: amira },
-      { name: "Bao Nguyen", role: "Head of Payroll Operations", photo: bao },
+      {
+        name: "Balaso S. Patil",
+        role: "Owner",
+        body: "Shambala Enterprises · Southern Maharashtra",
+      },
     ],
   },
 };

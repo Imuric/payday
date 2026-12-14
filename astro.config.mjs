@@ -9,7 +9,7 @@ export default defineConfig({
   trailingSlash: "always",
   /* Class scoping lets a component's styles reach child components it passes `class` to. */
   scopedStyleStrategy: "class",
-  integrations: [sitemap()],
+  integrations: siteConfig.indexable ? [sitemap()] : [],
   vite: {
     plugins: [tailwindcss()],
   },

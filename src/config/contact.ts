@@ -1,31 +1,49 @@
+import { siteConfig } from "@/config/site";
+
+const { address, phones } = siteConfig.contact;
+
 export const contact = {
-  title: "Talk to the Payday team",
-  lead: "Tell us about your team and where you pay people. A payroll specialist reads every message, usually the same day.",
-  /**
-   * Read as "I'd like to <label>". `value` is what the form sends; link to
-   * `/contact/?topic=<value>` to preselect one.
-   */
+  title: "Let's discuss what comes next.",
+  lead: "Talk to Shambala Enterprises about industrial materials, micronutrient compounds, microbial cultures, process inputs, or skilled support for enriched compost production.",
   topics: [
-    { value: "demo", label: "book a demo" },
-    { value: "sales", label: "talk about pricing" },
-    { value: "switch", label: "move our payroll to Payday" },
-    { value: "security", label: "start a security review" },
-    { value: "support", label: "get help with my account" },
-    { value: "press", label: "ask a press question" },
+    { value: "products", label: "enquire about products" },
+    { value: "manpower", label: "discuss skilled manpower" },
+    { value: "supervision", label: "discuss production supervision" },
+    { value: "consultation", label: "request a consultation" },
   ],
-  messageLabel: "Tell us about your team",
-  messagePlaceholder: "How many people, which countries, and how you run payroll today.",
-  teamSizes: ["1 to 50 people", "51 to 200", "201 to 1,000", "More than 1,000"],
-  routesTitle: "Or write to a team",
-  routes: [
-    { label: "Sales", email: "sales@example.com" },
-    { label: "Support", email: "support@example.com" },
-    { label: "Security", email: "security@example.com" },
-    { label: "Press", email: "press@example.com" },
-  ],
-  officesTitle: "Offices",
+  messageLabel: "Tell us about your requirement",
+  messagePlaceholder:
+    "Your factory location, material requirements, production scope, and preferred timeline.",
+  routesTitle: "Business enquiries",
+  routes: phones.map((phone) => ({
+    label: phone.label,
+    value: phone.display,
+    href: `tel:${phone.number}`,
+  })),
+  officesTitle: "Our base",
   offices: [
-    { city: "Lisbon", address: ["Avenida da Liberdade 110", "1250-146 Lisboa"] },
-    { city: "New York", address: ["55 Water Street, Floor 9", "New York, NY 10041"] },
+    {
+      city: `${address.locality}, ${address.district}`,
+      address: [
+        `A/P ${address.locality}`,
+        `Taluka ${address.taluka}, District ${address.district}`,
+        `${address.region} ${address.postalCode}, ${address.country}`,
+      ],
+    },
   ],
+  details: [
+    { label: "Company", value: "Shambala Enterprises" },
+    { label: "Owner", value: "Balaso S. Patil" },
+    { label: "Experience", value: "25+ years, since the early 2000s" },
+  ],
+  preparation: {
+    title: "A clear brief starts a useful conversation.",
+    body: "Call either business number to discuss your requirements. These details help us understand your operation.",
+    points: [
+      "Factory name and location",
+      "Product names and material requirements",
+      "Manpower, supervision, or consultation needs",
+      "Production scope and preferred timeline",
+    ],
+  },
 };

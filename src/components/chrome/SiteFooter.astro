@@ -8,8 +8,8 @@ const year = new Date().getFullYear();
 ---
 
 <footer class="on-night">
-  <div class="shell-wide flex flex-col gap-8 py-12 md:flex-row md:items-center md:gap-12">
-    <a href="/" class="inline-flex self-start md:self-auto" aria-label={`${siteConfig.name} home`} data-logo-menu-trigger>
+  <div class="shell-wide flex flex-col gap-8 py-12 md:flex-row md:flex-wrap md:items-center md:gap-12">
+    <a href="/" class="inline-flex self-start md:self-auto" aria-label={`${siteConfig.name} home`}>
       <Wordmark class="h-6" />
     </a>
     <nav aria-label="Footer">
@@ -26,7 +26,7 @@ const year = new Date().getFullYear();
       </ul>
     </nav>
     <div class="flex items-center gap-4 text-sm text-night-muted md:ml-auto">
-      <ul class="-ml-2 flex items-center">
+      {siteConfig.socials.length > 0 && <ul class="-ml-2 flex items-center">
         {
           siteConfig.socials.map((social) => (
             <li>
@@ -36,7 +36,7 @@ const year = new Date().getFullYear();
             </li>
           ))
         }
-      </ul>
+      </ul>}
       <p>© {year} {siteConfig.name}</p>
     </div>
   </div>

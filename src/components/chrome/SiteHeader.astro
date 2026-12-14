@@ -17,7 +17,7 @@ const isCurrent = (href: string) => !href.includes("#") && href !== "/" && path.
 <header class="site-header fixed inset-x-0 top-0 z-50" data-header data-overlay={overlay ? "" : undefined}>
   <div class="header-bar relative z-20">
     <div class="shell-wide relative flex h-(--header-h) items-center gap-4">
-      <a href="/" class="flex shrink-0" aria-label={`${siteConfig.name} home`} data-logo-menu-trigger>
+      <a href="/" class="flex shrink-0" aria-label={`${siteConfig.name} home`}>
         <Wordmark class="h-7" />
       </a>
 
@@ -36,7 +36,7 @@ const isCurrent = (href: string) => !href.includes("#") && href !== "/" && path.
       </nav>
 
       <div class="ml-auto flex items-center gap-1 sm:gap-2">
-        <a href={signIn.href} class="nav-link hidden md:inline-flex">{signIn.label}</a>
+        {signIn && <a href={signIn.href} class="nav-link hidden md:inline-flex">{signIn.label}</a>}
         <CtaButton href={cta.href} label={cta.label} size="sm" class="header-cta hidden sm:inline-flex" />
         <button
           type="button"
@@ -68,7 +68,7 @@ const isCurrent = (href: string) => !href.includes("#") && href !== "/" && path.
       </ul>
       <div class="mt-auto grid gap-3 pt-10">
         <CtaButton href={cta.href} label={cta.label} class="w-full max-w-xs justify-between justify-self-center" />
-        <a href={signIn.href} class="py-2 text-center text-muted">{signIn.label}</a>
+        {signIn && <a href={signIn.href} class="py-2 text-center text-muted">{signIn.label}</a>}
       </div>
     </nav>
   </div>

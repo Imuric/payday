@@ -1,93 +1,57 @@
-# Customization Guide
+# Shambala Enterprises customization
 
-Use this guide when adapting Payday for a real product site.
+## Company settings
 
-## Site Settings
+Edit [src/config/site.ts](./src/config/site.ts).
 
-Edit [src/config/site.ts](./src/config/site.ts) first.
+| Setting                  | Purpose                                                       |
+| ------------------------ | ------------------------------------------------------------- |
+| name, title, description | Company identity and shared metadata                          |
+| siteUrl                  | Confirmed production origin; currently the local preview      |
+| indexable                | Enables indexing and sitemap generation; false for this draft |
+| language, locale         | English for India                                             |
+| socialImage              | Approved share image; empty until supplied                    |
+| cta                      | Existing header, hero, and closing call to action             |
+| signIn                   | Optional secondary header link, hidden in this business draft |
+| contact                  | Existing form endpoint, method, and enabled flag              |
+| socials                  | Confirmed social profiles only; empty links are not rendered  |
 
-| Key           | What it controls                                                             |
-| ------------- | ---------------------------------------------------------------------------- |
-| `name`        | Page title suffixes, the logo's accessible name, and the footer copyright    |
-| `title`       | The home page `<title>` and the default social title                         |
-| `description` | The default meta description                                                 |
-| `siteUrl`     | Canonical URLs, social image URLs, the sitemap, `robots.txt`, and JSON-LD    |
-| `language`    | The `lang` attribute                                                         |
-| `socialImage` | The Open Graph and Twitter/X image, a path in `public/`                      |
-| `cta`         | The button in the header, the hero, the closing band, and the mobile menu    |
-| `signIn`      | The "Log in" link in the header and the mobile menu                          |
-| `contact`     | The contact form; it stays disabled until `enabled` is true and `action` set |
-| `socials`     | The icon links in the footer                                                 |
+Header and footer navigation use Products, Services, About, and Contact. Products and Services link to sections on the Home page. The footer also links to the approach and FAQ sections.
 
-## Navigation
+## Content
 
-`navigation` in the same file is the header and mobile menu. `footerNavigation` is the list of links in the footer. Both are flat lists of `{ label, href }`.
+- [src/config/home.ts](./src/config/home.ts): hero, verified statistics, product tabs, service cards, production overview, approach, FAQ, and closing heading.
+- [src/config/about.ts](./src/config/about.ts): company story, facts, principles, history, and owner.
+- [src/config/contact.ts](./src/config/contact.ts): enquiry topics, confirmed contact routes, location, company details, and enquiry preparation.
 
-## Home Page
+The catalogue contains the mineral inputs, micronutrient compounds, microbial cultures, process inputs, and dry firewood identified in company quotations. The owner confirmed inclusion of the full industrial product range. Final grades, specifications, and availability should be confirmed before adding detailed claims. Use “early 2000s” and “25+ years” until an exact founding date is confirmed. Do not invent customer names, factory counts, production figures, awards, quotes, or certifications.
 
-Every section reads from [src/config/home.ts](./src/config/home.ts), in page order:
+Unused source components retain compatibility exports at the bottom of home.ts. They are not part of the rendered business pages.
 
-| Export      | Section                                                   |
-| ----------- | --------------------------------------------------------- |
-| `hero`      | The headline and the sentence under it                    |
-| `companies` | The logo marquee and the customer story logos             |
-| `product`   | The tabbed section; each tab has an icon, title, and body |
-| `global`    | The heading and line above the country table              |
-| `stats`     | The three large numbers                                   |
-| `quote`     | The customer quote and portrait                           |
-| `bento`     | The feature grid                                          |
-| `pricing`   | The plans; `monthly` and `yearly` are per person a month  |
-| `stories`   | The customer story cards; `tone` picks the gradient       |
-| `faq`       | The questions and answers                                 |
-| `security`  | The security copy and the points beside the seals         |
-| `closing`   | The heading in the closing band                           |
+## Contact
 
-A `subtitle` becomes a second, muted line of the section heading.
+When no endpoint is enabled, Contact displays the existing card layout with company details and a preparation checklist. It does not display a submit button or claim that a message has been delivered.
 
-The product mockups live in [src/components/product](./src/components/product), with their sample data at the top of each file. The tab panels are listed in order in [src/components/home/Product.astro](./src/components/home/Product.astro).
+To activate the existing form, configure contact.action and contact.enabled in site.ts. Use an endpoint with server-side validation. Test delivery before publishing. No third-party service is installed by default.
 
-The home page passes `overlay` to the layout, which starts the header transparent over the dark hero. Leave it off on pages without a dark full-bleed section at the top.
+Business phones and the postal address are centralized in siteConfig.contact. The Contact page derives its routes and offices arrays from those values, and Organization structured data uses the same source. Both phone numbers are clickable telephone links. Keep email off the site until the new domain and its mailbox are confirmed.
 
-The company logos are SVGs in [src/assets/logos](./src/assets/logos), named after the company in lowercase. To add one, drop in the SVG and add the name to `companies`.
+## Brand and design
 
-The integration marks come from [src/config/integrations.ts](./src/config/integrations.ts); each `icon` matches a file in [src/assets/integrations](./src/assets/integrations).
+The current wordmark is the company name in Manrope, occupying the original wordmark component. The previous theme's downloadable logo menu, favicon, and share image are not used for the business draft. Discuss any new logo, favicon, imagery, or visual component before adding it.
 
-## About Page
+Keep the current purple, lavender, peach, white, and neutral design. Do not introduce green branding, leaves, plant illustrations, or stock agricultural imagery. Existing layout patterns should be reused for additional content.
 
-[src/config/about.ts](./src/config/about.ts) holds the page title and lead, the team photo, the story, the four facts, the principles, the milestones, and the team. Team portraits live in [src/assets/images/people](./src/assets/images/people). The page ends with the same closing band as the home page.
+## Typography and motion
 
-## Contact Page
+Manrope (variable weights 200–800) and Geist Mono are self-hosted in public/fonts and declared in [src/styles/global.css](./src/styles/global.css). The main Manrope Latin file is preloaded in [src/layouts/BaseLayout.astro](./src/layouts/BaseLayout.astro).
 
-[src/config/contact.ts](./src/config/contact.ts) holds the title and lead, the topics in the "I'd like to" menu, the form labels, the team inboxes, and the offices. Link to `/contact/?topic=<value>` to preselect a topic.
+The existing rise, reveal, header, tab, and CTA motion remains. The global prefers-reduced-motion treatment is preserved.
 
-The form stays disabled until `siteConfig.contact.enabled` is `true` and `siteConfig.contact.action` points at your form endpoint. It posts `topic`, `name`, `email`, `company`, `company_size`, and `message`.
+## Preview and deployment
 
-## Logo and Favicon
+The site is static Astro 7 with the existing Tailwind Vite plugin. The conversion adds no dependencies, UI framework, analytics, or form provider.
 
-The logo is [src/assets/brand/logo.svg](./src/assets/brand/logo.svg) and the mark is [src/assets/brand/logomark.svg](./src/assets/brand/logomark.svg). Both use `fill="currentColor"`, so they follow the text colour. The wordmark is set in Geist. The favicon is [public/favicon.svg](./public/favicon.svg). Right-clicking the logo offers to copy or download it as SVG.
+Keep indexable false and the local preview origin until the production domain and content are confirmed. Before deployment, set the real siteUrl, enable indexing if appropriate, and run npm run release:check. The existing wrangler.jsonc is a static-host deployment configuration; no deployment is performed by this draft task.
 
-## Gradients
-
-Two page gradients live in [src/styles/global.css](./src/styles/global.css): `dusk`, a dark sunset under white text for the heroes and the closing band, and `dawn`, a light pastel behind the global payroll section. The page heroes come from [src/components/ui/PageHero.astro](./src/components/ui/PageHero.astro). The story cards use their own gradients in [src/components/home/Stories.astro](./src/components/home/Stories.astro).
-
-Add the `grain` class to any element with `position: relative` and `isolation: isolate` to lay film grain over it, and `grain-light` as well on a light background.
-
-## Theme Tokens
-
-Colours, type sizes, and radii are CSS custom properties at the top of [src/styles/global.css](./src/styles/global.css). `--accent` is the focus ring and highlight colour.
-
-## Motion
-
-Sections fade up as they scroll into view. Add the `reveal` class to animate an element in, with `style="--i:1"` to stagger it. All motion is switched off for visitors who prefer reduced motion.
-
-## Fonts
-
-Manrope (variable weights 200–800) and Geist Mono are self-hosted in [public/fonts](./public/fonts) and declared at the top of `global.css`. To change a font, replace the files, update the `@font-face` rules and `--font-sans` or `--font-mono`, and update the preload in [src/layouts/BaseLayout.astro](./src/layouts/BaseLayout.astro).
-
-## Icons
-
-Outline icons are Lucide SVGs in [src/icons/lucide](./src/icons/lucide), used by file name: `<Icon name="globe" />`. To add one, copy its SVG from [lucide.dev](https://lucide.dev/) into that folder. Social icons come from [src/icons/bootstrap](./src/icons/bootstrap).
-
-## Deployment
-
-Run `npm run build` and serve the `dist` folder from any static host. `wrangler.jsonc` is included for Cloudflare Workers.
+The milestone and launch checklist is maintained in [WEBSITE_PLAN.md](./WEBSITE_PLAN.md).
