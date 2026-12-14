@@ -29,7 +29,7 @@ Payday is a free Astro theme for SaaS and product sites. Its demo is a global pa
 - Scroll-reveal motion in CSS, switched off for reduced-motion users
 - Copy and data for every section in `src/config`
 - Canonical URLs, Open Graph and Twitter/X cards, a sitemap, `robots.txt`, and JSON-LD
-- Self-hosted Libre Franklin and Geist Mono, a local Lucide icon set, and design tokens in one stylesheet
+- Self-hosted Manrope and Geist Mono, a local Lucide icon set, and design tokens in one stylesheet
 - Static output with no framework islands
 
 ## Tech Stack
@@ -38,7 +38,7 @@ Payday is a free Astro theme for SaaS and product sites. Its demo is a global pa
 - Tailwind CSS 4 via the Vite plugin
 - TypeScript
 - `@astrojs/sitemap`, Sharp
-- Self-hosted Libre Franklin and Geist Mono, Lucide and Bootstrap Icons, each with its license notice
+- Self-hosted Manrope and Geist Mono, Lucide and Bootstrap Icons, each with its license notice
 
 ## Requirements
 
@@ -90,7 +90,7 @@ MIT — free for personal and commercial projects. See [LICENSE](./LICENSE), whi
 
 ## Credits
 
-- [Libre Franklin](https://github.com/impallari/Libre-Franklin) by Impallari Type, under the SIL Open Font License
+- [Manrope](https://github.com/googlefonts/manrope) by The Manrope Project Authors, under the SIL Open Font License
 - [Geist Mono](https://github.com/vercel/geist-font) by Vercel, under the SIL Open Font License
 - The fictional company logos are set in Outfit, Syne, Bricolage Grotesque, Archivo, Urbanist, and Familjen Grotesk, all under the SIL Open Font License, converted to outlines
 - [Lucide](https://lucide.dev/), under the ISC License

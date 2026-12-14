@@ -24,8 +24,8 @@ SOFTWARE.
 
 Third-party assets bundled with this theme keep their own licenses:
 
-- Libre Franklin (public/fonts/libre-franklin) — SIL Open Font License 1.1.
-  See public/fonts/libre-franklin/OFL.txt.
+- Manrope (public/fonts/manrope) — SIL Open Font License 1.1.
+  See public/fonts/manrope/OFL.txt.
 - Geist Mono (public/fonts/geist-mono) — SIL Open Font License 1.1.
   See public/fonts/geist-mono/OFL.txt.
 - Lucide icons (src/icons/lucide) — ISC License.

@@ -82,7 +82,7 @@ Sections fade up as they scroll into view. Add the `reveal` class to animate an 
 
 ## Fonts
 
-Libre Franklin and Geist Mono are self-hosted in [public/fonts](./public/fonts) and declared at the top of `global.css`. To change a font, replace the files, update the `@font-face` rules and `--font-sans` or `--font-mono`, and update the preload in [src/layouts/BaseLayout.astro](./src/layouts/BaseLayout.astro).
+Manrope (variable weights 200–800) and Geist Mono are self-hosted in [public/fonts](./public/fonts) and declared at the top of `global.css`. To change a font, replace the files, update the `@font-face` rules and `--font-sans` or `--font-mono`, and update the preload in [src/layouts/BaseLayout.astro](./src/layouts/BaseLayout.astro).
 
 ## Icons
 
