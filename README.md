@@ -42,15 +42,18 @@ Payday is a free Astro theme for SaaS and product sites. Its demo is a global pa
 
 ## Requirements
 
-- Node.js `22.12.0` or newer
-- npm
+- Node.js `22.23.4` or newer (matching Astro's minimum; a supported LTS release is recommended)
+- npm `12.2.3` or newer; `packageManager` records the version used for the lockfile
 
 ## Getting Started
 
 ```bash
-npm install
+npm ci
 npm run dev
 ```
+
+If your installed npm is older, run `npx --yes npm@12.2.3 ci` to install with the recorded version.
+The project enables strict peer dependency checks in `.npmrc` so incompatible dependency combinations fail during installation.
 
 Build for production:
 
@@ -69,6 +72,36 @@ Before shipping a change, run type checking, the production build, and the forma
 ```bash
 npm run release:check
 ```
+
+Audit both the complete dependency tree and production dependencies:
+
+```bash
+npm audit
+npm audit --omit=dev
+```
+
+## Dependency versions
+
+Verified against the npm registry on December 14, 2026. The lockfile records exact versions; package ranges stay within compatible stable releases.
+
+| Package                            | Version |
+| ---------------------------------- | ------- |
+| Astro                              | 7.5.1   |
+| `@astrojs/sitemap`                 | 3.7.8   |
+| Tailwind CSS / `@tailwindcss/vite` | 4.3.5   |
+| Sharp                              | 0.35.6  |
+| `@astrojs/check`                   | 0.9.12  |
+| TypeScript                         | 6.0.3   |
+| `@types/node`                      | 26.6.12 |
+| Prettier                           | 3.10.3  |
+| Vite (provided by Astro)           | 8.4.3   |
+| npm                                | 12.2.3  |
+
+TypeScript 6.0.3 is the newest stable version supported by `@astrojs/check` 0.9.12. TypeScript 7 is not supported by the stable checker, so keep TypeScript below version 7 until the checker supports it.
+
+Vite is managed by Astro and satisfies the Tailwind plugin's peer requirement without a duplicate direct declaration. Sharp remains explicit because the theme uses Astro's image pipeline.
+
+The `css-what` override selects 8.1.0 or newer within version 8 to fix selector injection and parser/stringifier stack exhaustion advisories in Astro's SVGO dependency tree. Version 8 uses ESM, supported by the project's Node.js minimum. Revisit this override when SVGO's declared dependency includes the patched version. The YAML override keeps Astro's build and editor tooling on the compatible 2.9.1 release line.
 
 ## Customization
 
