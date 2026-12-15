@@ -72,18 +72,8 @@ const cardClass = "grid gap-6 rounded-(--radius-card) border border-line bg-surf
       </div>
 
       <div class="lg:order-1 lg:col-span-5 lg:pt-[clamp(8rem,16vw,13rem)]">
-        <h2 class="reveal text-sm text-muted">Company details</h2>
-        <dl class="reveal mt-4 grid overflow-hidden rounded-(--radius-card) border border-line">
-          {contact.details.map((detail, index) => (
-            <div class:list={["border-line p-4", index < contact.details.length - 1 && "border-b"]}>
-              <dt class="text-sm text-muted">{detail.label}</dt>
-              <dd class="mt-1 text-sm font-medium">{detail.value}</dd>
-            </div>
-          ))}
-        </dl>
-
         {contact.routes.length > 0 && <>
-          <h2 class="reveal mt-10 text-sm text-muted">{contact.routesTitle}</h2>
+          <h2 class="reveal text-sm text-muted">{contact.routesTitle}</h2>
           <dl class="reveal mt-4 grid overflow-hidden rounded-(--radius-card) border border-line">
             {contact.routes.map((route, index) => (
               <div class:list={["border-line p-4", index < contact.routes.length - 1 && "border-b"]}>

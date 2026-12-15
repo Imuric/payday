@@ -1,0 +1,60 @@
+---
+import Closing from "@/components/home/Closing.astro";
+import CtaButton from "@/components/ui/CtaButton.astro";
+import Icon from "@/components/ui/Icon.astro";
+import PageHero from "@/components/ui/PageHero.astro";
+import SectionTitle from "@/components/ui/SectionTitle.astro";
+import { services } from "@/config/services";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+---
+
+<BaseLayout title="Services" description={services.lead} overlay>
+  <PageHero title={services.title} lead={services.lead} />
+
+  <section class="shell section grid gap-10 md:grid-cols-[1fr_1.4fr] md:gap-16" aria-labelledby="services-intro-title">
+    <SectionTitle id="services-intro-title" title={services.intro.title} subtitle={services.intro.subtitle} />
+    <div class="reveal grid gap-5 text-lead text-ink-soft">
+      {services.intro.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+    </div>
+  </section>
+
+  {services.offerings.map((service) => (
+    <section id={service.id} class="shell pb-20 sm:pb-28" aria-labelledby={`${service.id}-title`}>
+      <div class="grid gap-10 border-t border-line pt-8 md:grid-cols-[1fr_1.4fr] md:gap-16">
+        <div>
+          <p class="reveal mono-label mb-4 text-muted">{service.number}</p>
+          <SectionTitle id={`${service.id}-title`} title={service.title} />
+        </div>
+        <div class="grid gap-6">
+          <div class="reveal grid gap-5 text-lead text-ink-soft">
+            {service.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+          </div>
+          <div class="reveal rounded-(--radius-card) border border-line p-6 sm:p-8">
+            <h3 class="font-medium">Support includes</h3>
+            <ul class="mt-5 grid gap-4 text-sm text-ink-soft">
+              {service.points.map((point) => (
+                <li class="flex items-start gap-3">
+                  <Icon name="check" class="mt-0.5 size-4 shrink-0 text-accent" />
+                  {point}
+                </li>
+              ))}
+            </ul>
+          </div>
+          <CtaButton href={`/contact/?topic=${service.id}`} label={service.cta} class="reveal justify-self-start" />
+        </div>
+      </div>
+    </section>
+  ))}
+
+  <section class="shell pb-20 sm:pb-28" aria-labelledby="services-approach-title">
+    <div class="grid gap-10 rounded-(--radius-card) bg-wash p-6 sm:p-9 md:grid-cols-[1fr_1.4fr] md:gap-16">
+      <SectionTitle id="services-approach-title" title={services.approach.title} />
+      <div>
+        <p class="reveal text-lead text-ink-soft">{services.approach.body}</p>
+        <CtaButton href="/approach/" label={services.approach.cta} class="reveal mt-8" />
+      </div>
+    </div>
+  </section>
+
+  <Closing />
+</BaseLayout>

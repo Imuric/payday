@@ -40,14 +40,14 @@ export const siteConfig = {
 
 export const navigation: NavLink[] = [
   { label: "Products", href: "/#products" },
-  { label: "Services", href: "/#services" },
+  { label: "Services", href: "/services/" },
+  { label: "Our approach", href: "/approach/" },
   { label: "About", href: "/about/" },
   { label: "Contact", href: "/contact/" },
 ];
 
 export const footerNavigation: NavLink[] = [
-  ...navigation.slice(0, 2),
-  { label: "Our approach", href: "/#approach" },
+  ...navigation.slice(0, 3),
   { label: "FAQ", href: "/#faq" },
-  ...navigation.slice(2),
+  ...navigation.slice(3),
 ];

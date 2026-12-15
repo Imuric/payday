@@ -12,9 +12,9 @@ The brand should communicate experience, capability, quality, and continuous imp
 
 - Keep Manrope, Geist Mono, the current dark purple, lavender, peach, white, and neutral palette, grain, spacing, rounded cards, and restrained motion.
 - Reuse the existing header, footer, hero, statistics, tabbed panels, bordered grids, page heroes, FAQ, and closing banner.
-- Do not introduce green branding, plants, leaves, agricultural illustrations, or stock farm imagery.
+- Apart from the owner-supplied logo artwork, do not introduce green branding, plants, leaves, agricultural illustrations, or stock farm imagery.
 - Discuss any additional visual component, illustration, logo design, or interaction before adding it.
-- Present the company name as text in the existing wordmark slot until approved brand assets are available.
+- Use the owner-supplied logo as a white vector in the existing wordmark slots, retaining the header's contrasting ink color on light backgrounds.
 - Remove unrelated payroll UI, subscription pricing, fictional clients, testimonials, team portraits, metrics, and certification seals from rendered pages.
 - Keep private operational background out of all website copy.
 
@@ -35,13 +35,21 @@ The brand should communicate experience, capability, quality, and continuous imp
 
 Use the existing story, facts, principles, and process layouts to tell a more developed company story. Name Balaso S. Patil as owner. Do not invent founder quotations, awards, clients, expansion dates, production volumes, or environmental performance figures. Show no unrelated team photography.
 
+### Services
+
+Use /services/ for detailed skilled manpower, qualified production supervision and technical consultation. Explain each scope using the existing split layouts, bordered cards and enquiry buttons. Retain the Home page service overview and link it to the full page.
+
+### Our Approach
+
+Use /approach/ to explain quality inputs, regular batch checks, reports from certified laboratories and responsible handling of hazardous chemicals and industrial by-product waste in line with applicable MPCB requirements. These practices are supplied by the owner. Link to official MPCB hazardous-waste rules and guidance without implying company certification or adding invented laboratory names, accreditation details, test results or performance figures. Reuse the current page hero, content grids, cards and closing banner.
+
 ### Contact
 
 Adapt the existing contact layout for product and service enquiries. Include the verified Kanegaon, Walwa, Sangli address and both business phone numbers. Leave email unset until the domain-based address is confirmed. Keep form submission unavailable until a real endpoint is configured; do not suggest that an enquiry has been sent.
 
 ### Navigation
 
-Products → `/#products`; Services → `/#services`; About → `/about/`; Contact → `/contact/`.
+Products → `/#products`; Services → `/services/`; Our approach → `/approach/`; About → `/about/`; Contact → `/contact/`. Keep the Home page Services and Approach section anchors available for existing links, and add a detailed-page button to each overview.
 
 ## Existing component map
 
@@ -59,14 +67,14 @@ Products → `/#products`; Services → `/#services`; About → `/about/`; Conta
 
 ## Milestones
 
-| Milestone             | Deliverable                                                                         | Status                                                                       |
-| --------------------- | ----------------------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
-| M1 — Plan             | Positioning, content map, checklist, and design boundaries                          | Complete                                                                     |
-| M2 — Foundation       | Company settings, wordmark text, navigation, preview metadata                       | Draft complete                                                               |
-| M3 — Home             | Product and service copy in reused components                                       | Draft complete                                                               |
-| M4 — Supporting pages | About, owner story, Contact, and 404                                                | Draft complete                                                               |
-| M5 — Validation       | Formatting, types, production build, mobile, desktop, keyboard, links, and metadata | Verified                                                                     |
-| M6 — Launch content   | Confirm product list, contacts, domain, approved brand assets, and enquiry delivery | Partially complete; domain, email, brand assets and enquiry delivery pending |
+| Milestone             | Deliverable                                                                         | Status                                                                                |
+| --------------------- | ----------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- |
+| M1 — Plan             | Positioning, content map, checklist, and design boundaries                          | Complete                                                                              |
+| M2 — Foundation       | Company settings, approved company logo, navigation, preview metadata               | Draft complete                                                                        |
+| M3 — Home             | Product and service copy in reused components                                       | Draft complete                                                                        |
+| M4 — Supporting pages | About, Services, Our Approach, Contact, and 404                                     | Draft complete                                                                        |
+| M5 — Validation       | Formatting, types, production build, mobile, desktop, keyboard, links, and metadata | Verified                                                                              |
+| M6 — Launch content   | Confirm product list, contacts, domain, approved brand assets, and enquiry delivery | Partially complete; domain, email, social sharing assets and enquiry delivery pending |
 
 ## Implementation checklist
 
@@ -74,10 +82,14 @@ Products → `/#products`; Services → `/#services`; About → `/about/`; Conta
 - [x] Map the company content to the current components.
 - [x] Record design boundaries and approval points.
 - [x] Replace template branding, navigation, and metadata.
+- [x] Use the owner-supplied logo in the existing header and footer, with a white vector asset and outlined lettering.
 - [x] Write the Home page around Products and Services.
 - [x] Replace fake statistics, clients, and testimonials with confirmed information.
 - [x] Adapt the About page and owner information.
 - [x] Adapt Contact without fabricated contact details or a nonfunctional submission flow.
+- [x] Add detailed Services and Our Approach pages using the existing design patterns.
+- [x] Link both detailed pages from the header, footer and Home page overviews.
+- [x] Include owner-supplied MPCB handling practices, input quality, regular batch checks and certified laboratory reporting.
 - [x] Preserve typography, color treatment, motion, responsive behavior, and accessibility.
 - [x] Update site customization documentation.
 - [x] Run `npm run release:check` and inspect the diff.
@@ -89,7 +101,7 @@ Products → `/#products`; Services → `/#services`; About → `/about/`; Conta
 
 - Final product grades, specifications, current availability, and any approved product photographs. Product names are populated from the supplied quotations.
 - Website domain and domain-based business email. Business phone numbers and the postal address have been verified and populated.
-- Approved logo and social links, if available.
+- Approved social sharing image, favicon, and social links, if available. The company logo has been supplied and added.
 - Real project/customer names and images that may be published, if any.
 - An optional online form endpoint, if submitted enquiries are wanted. Direct telephone enquiries are already available.
 

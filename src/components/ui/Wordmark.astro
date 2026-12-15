@@ -1,4 +1,5 @@
 ---
+import ShambalaLogo from "@/assets/brand/shambala-logo-white.svg";
 import { siteConfig } from "@/config/site";
 
 interface Props {
@@ -6,14 +7,14 @@ interface Props {
 }
 
 const { class: className } = Astro.props;
-const [name, ...descriptor] = siteConfig.name.split(" ");
 ---
 
-<span
-  class:list={["wordmark inline-flex h-7 flex-col justify-center leading-none", className]}
+<ShambalaLogo
+  class:list={["wordmark block h-10 w-auto shrink-0", className]}
+  width={2512}
+  height={637}
+  fill="currentColor"
   role="img"
   aria-label={siteConfig.name}
->
-  <span class="text-[1.125rem] font-medium tracking-[-0.035em]">{name}</span>
-  <span class="mt-1 text-[0.5625rem] tracking-[0.17em] uppercase">{descriptor.join(" ")}</span>
-</span>
+  focusable="false"
+/>

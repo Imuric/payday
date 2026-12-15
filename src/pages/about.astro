@@ -6,7 +6,7 @@ import SectionTitle from "@/components/ui/SectionTitle.astro";
 import { about } from "@/config/about";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 
-const { story, facts, principles, milestones, team } = about;
+const { story, facts, principles, milestones } = about;
 ---
 
 <BaseLayout title="About" description={about.lead} overlay>
@@ -67,19 +67,6 @@ const { story, facts, principles, milestones, team } = about;
         </li>
       ))}
     </ol>
-  </section>
-
-  <section class="shell pb-20 sm:pb-28" aria-labelledby="team-title">
-    <SectionTitle id="team-title" title={team.title} />
-    <ul class="mt-10 grid gap-6">
-      {team.people.map((person) => (
-        <li class="reveal rounded-(--radius-card) border border-line p-6 sm:p-8">
-          <h3 class="text-title font-medium">{person.name}</h3>
-          <p class="mt-2 text-sm text-muted">{person.role}</p>
-          <p class="mt-4 text-ink-soft">{person.body}</p>
-        </li>
-      ))}
-    </ul>
   </section>
 
   <Closing />

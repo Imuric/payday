@@ -7,7 +7,7 @@ The site presents two business areas:
 - **Products:** mineral inputs, micronutrient compounds, microbial cultures, ETP/CPU process inputs, and factory supplies.
 - **Services:** skilled manpower, qualified production supervision, and technical consultation.
 
-This is a local draft. Product names, the Kanegaon/Sangli business address, and both telephone numbers have been verified from company documents supplied by the owner. The full industrial range is included, with the owner's confirmation. Product specifications, availability, the production domain, domain-based email, and approved brand assets still need final confirmation. No customer names, testimonials, certification claims, or financial document details are published. The source PDFs remain outside the repository.
+This is a local draft. Product names, the Kanegaon/Sangli business address, and both telephone numbers have been verified from company documents supplied by the owner. The full industrial range is included, with the owner's confirmation. The owner-supplied logo is used in the header and footer. Product specifications, availability, the production domain, domain-based email, and social sharing assets still need final confirmation. No customer names, testimonials, certification claims, or financial document details are published. The source PDFs remain outside the repository.
 
 See [WEBSITE_PLAN.md](./WEBSITE_PLAN.md) for the positioning, component map, milestones, checklist, and remaining launch content.
 
@@ -15,11 +15,13 @@ See [WEBSITE_PLAN.md](./WEBSITE_PLAN.md) for the positioning, component map, mil
 
 The website reuses the existing Payday template components: the purple and peach grainy hero, statistics strip, accessible tabs, bordered service cards, pastel production panel, gradient approach cards, FAQ, About page, and closing banner. It uses self-hosted Manrope and Geist Mono and preserves the existing reveal animations and reduced-motion treatment.
 
-No new green branding, plant illustrations, leaf motifs, stock farm imagery, or invented logo graphics have been added. The company name appears as text in the existing wordmark position.
+The existing wordmark positions use the owner-supplied Shambala logo, recolored white with a transparent background. Its lettering is outlined, so it requires no extra fonts. The header uses the same monochrome artwork in the existing ink color on light backgrounds for legibility. No additional green branding, plant illustrations, leaf motifs, or stock farm imagery have been added.
 
 - Home: company introduction, Products, Services, production support, approach, and FAQ.
+- Services: detailed skilled manpower, production supervision and technical consultation, with service-specific enquiry links.
+- Our Approach: input quality, regular batch checks, certified laboratory reports, responsible handling and an official MPCB guidance reference.
 - About: company story, confirmed facts, principles, and owner information.
-- Contact: verified telephone links, postal address, company details, and enquiry preparation. The existing form is rendered only when a real endpoint is configured and enabled.
+- Contact: verified telephone links, postal address, and enquiry preparation. The existing form is rendered only when a real endpoint is configured and enabled.
 - 404: branded fallback with a link home.
 
 ## Development
@@ -43,13 +45,13 @@ The release check runs Astro/TypeScript diagnostics, the static production build
 
 ## Content and launch configuration
 
-Edit [src/config/site.ts](./src/config/site.ts) for the company identity, navigation, contact endpoint, social links, and production origin. Home, About, and Contact copy live in the adjacent configuration files. See [CUSTOMIZATION.md](./CUSTOMIZATION.md).
+Edit [src/config/site.ts](./src/config/site.ts) for the company identity, navigation, contact endpoint, social links, and production origin. Home, Services, Our Approach, About, and Contact copy live in the adjacent configuration files. Services and Our Approach have dedicated routes at /services/ and /approach/, linked from the header, footer, and their Home page overviews. See [CUSTOMIZATION.md](./CUSTOMIZATION.md).
 
 Before launch:
 
 1. Confirm product specifications and availability, the production domain, and the domain-based business email. Phone numbers and the postal address are already populated from company letterheads.
 2. Replace the local siteUrl and set indexable to true. Draft pages currently use noindex and robots.txt disallows crawling; a sitemap is generated only when indexing is enabled.
-3. Add approved brand assets if available. Social image metadata is omitted while socialImage is empty.
+3. Add an approved social sharing image if available. The supplied company logo is already in use; social image metadata is omitted while socialImage is empty.
 4. Configure a real form action and enable contact submission only after its server-side validation and delivery have been tested. There is no default form provider or backend.
 5. Review the company copy and run the release checks again.
 

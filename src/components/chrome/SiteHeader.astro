@@ -18,7 +18,7 @@ const isCurrent = (href: string) => !href.includes("#") && href !== "/" && path.
   <div class="header-bar relative z-20">
     <div class="shell-wide relative flex h-(--header-h) items-center gap-4">
       <a href="/" class="flex shrink-0" aria-label={`${siteConfig.name} home`}>
-        <Wordmark class="h-7" />
+        <Wordmark />
       </a>
 
       <nav class="absolute left-1/2 hidden -translate-x-1/2 lg:block" aria-label="Main">
@@ -59,7 +59,7 @@ const isCurrent = (href: string) => !href.includes("#") && href !== "/" && path.
         {
           navigation.map((item) => (
             <li>
-              <a href={item.href} class="block py-2.5 text-3xl tracking-[-0.04em]" data-menu-link>
+              <a href={item.href} class="block py-2.5 text-3xl tracking-[-0.04em]" aria-current={isCurrent(item.href) ? "page" : undefined} data-menu-link>
                 {item.label}
               </a>
             </li>
